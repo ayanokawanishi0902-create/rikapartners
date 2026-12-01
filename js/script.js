@@ -50,23 +50,28 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-  // TOPに戻るボタンの出現
+// TOPに戻るボタンの出現＆スムーズスクロール（全ページ共通）
 document.addEventListener('DOMContentLoaded', () => {
-  const pageTopBtn = document.querySelector('.pagetop'); // TOPに戻るボタンのクラス名
-  const triggerSection = document.querySelector('#reason'); // 「選ばれる理由」セクションのクラス名
+  const pageTopBtn = document.querySelector('.pagetop');
 
-  if (!pageTopBtn || !triggerSection) return;
+  if (!pageTopBtn) return;
 
   const togglePageTop = () => {
-    // 「選ばれる理由」セクションの上端が、画面の上から80%の位置まで来たら表示
-    const triggerPoint = triggerSection.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.8;
-
-    if (window.scrollY >= triggerPoint) {
+    if (window.scrollY >= 300) {
       pageTopBtn.classList.add('is-visible');
     } else {
       pageTopBtn.classList.remove('is-visible');
     }
   };
+
+  // クリック時にスムーズに最上部へ戻る
+  pageTopBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
 
   // スクロール時と初期読み込み時に判定
   window.addEventListener('scroll', togglePageTop, { passive: true });
