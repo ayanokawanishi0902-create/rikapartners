@@ -9,7 +9,6 @@
   --bg-light-green: #e7eceb;        /* 淡いグリーン背景 */
   --bg-cream: #fdfbf7;        /* オフホワイト */
   --accent-gold: #d4af37;     /* アンティークゴールド */
-  --gold-grad: linear-gradient(135deg, #d4af37 0%, #b59024 100%);
   --text-dark: #2b2b2b;
   --text-gray: #555555;
   --font-mincho: "Shippori Mincho", "Hiragino Mincho ProN", YuMincho, serif;
@@ -24,6 +23,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 60px;
 }
 
 body {
@@ -201,7 +201,7 @@ a {
 }
 
 .drawer-menu .drawer-cta {
-  background: var(--gold-grad);
+  background: var(--accent-gold);
   text-align: center;
   padding: 12px;
   border-radius: 30px;
@@ -211,12 +211,61 @@ a {
   margin-top: 10px;
 }
 
+main {
+  padding-top: 64px; /* 固定ヘッダーの高さ（64px）分だけ全ページ共通で下げる */
+}
+
+
+/* =========================================
+   パンくずリスト（下層ページ共通）
+========================================= */
+.breadcrumb {
+  background-color: #ffffff;
+  padding: 10px 0 4px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--main-green);
+}
+
+.breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumb-list li {
+  display: flex;
+  align-items: center;
+}
+
+/* 区切り文字（ ＞ ）を自動で挿入 */
+.breadcrumb-list li + li::before {
+  content: ">";
+  margin: 0 8px;
+  font-size: 10px;
+  color: #8a9994;
+}
+
+.breadcrumb-list a {
+  color: var(--main-green);
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.breadcrumb-list a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
 /* =========================================
    ファーストビュー (FV)
 ========================================= */
 .fv {
   position: relative;
-  margin-top: 64px;
   height: 460px;
   display: flex;
   align-items: flex-end;
@@ -458,7 +507,7 @@ a {
 
 .btn-gold {
   display: inline-block;
-  background: var(--gold-grad);
+  background: var(--accent-gold);
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
@@ -532,11 +581,13 @@ a {
 }
 
 .plan-swiper {
-padding: 12px 10px 40px;
+  padding: 12px 10px 40px;
 }
+
 .plan-swiper .swiper-wrapper {
   align-items: stretch;
 }
+
 .plan-swiper .swiper-slide {
   height: auto;
   display: flex;
@@ -548,23 +599,22 @@ padding: 12px 10px 40px;
   padding: 28px 20px;
   text-align: center;
   position: relative;
-  height: 100%;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
 }
+
 /* スライダーを画面幅いっぱいに広げてカードをワイドに見せる */
 .plan-section .container {
   padding: 0;
   max-width: 100%;
 }
 
-
 .plan-card.popular {
   border: 1px solid var(--accent-gold);
-  background: linear-gradient(180deg, #ffffff 0%, var(--bg-cream) 100%);
+  background: #ffffff;
 }
 
 /* 左上コーナーリボンの親枠 */
@@ -577,30 +627,30 @@ padding: 12px 10px 40px;
   overflow: hidden;
   pointer-events: none;
   z-index: 10;
-  /* 104px（折り返しの外側のライン）で切り抜くことで、帯の先端は一切切らずに右上の影漏れだけをカット */
   clip-path: polygon(0 0, 104px 0, 104px 20px, 20px 104px, 0 104px);
 }
-/* 折り返しの三角（確実に目に見える位置とサイズに修正） */
+
+/* 折り返しの三角 */
 .plan-card.popular::before,
 .plan-card.popular::after {
   content: "";
   position: absolute;
   width: 8px;
   height: 8px;
-  background-color: #847a63; /* 濃いダークゴールドの折り返し */
+  background-color: #847a63;
   z-index: 9;
 }
 
-/* 右上の折り返し（帯の右端にピタッとくっつける） */
+/* 右上の折り返し */
 .plan-card.popular::before {
   top: -8px;
-  left: 88px; /* 96px → 88px に寄せて隙間をゼロにする */
+  left: 88px;
   clip-path: polygon(0 100%, 100% 0, 100% 100%);
 }
 
-/* 左下の折り返し（帯の下端にピタッとくっつける） */
+/* 左下の折り返し */
 .plan-card.popular::after {
-  top: 88px; /* 96px → 88px に寄せて隙間をゼロにする */
+  top: 88px;
   left: -8px;
   clip-path: polygon(100% 0, 0 100%, 100% 100%);
 }
@@ -627,6 +677,7 @@ padding: 12px 10px 40px;
 .plan-badge {
   font-family: var(--font-mincho);
   display: inline-block;
+  align-self: center; /* flexコンテナ内で横幅が伸びるのを防ぐ */
   background-color: var(--main-green);
   color: #ffffff;
   font-size: 18px;
@@ -636,24 +687,21 @@ padding: 12px 10px 40px;
   margin: 0 20px 12px;
 }
 
-
 .plan-price {
   color: var(--main-green);
   margin-bottom: 20px;
+  font-weight: bold;
 }
 
-.plan-price .tax {
-  font-size: 12px;
+.plan-price .tax,
+.plan-price .unit {
+  font-size: 14px;
 }
 
 .plan-price .num {
   font-size: 32px;
   font-weight: 700;
   font-family: var(--font-gothic);
-}
-
-.plan-price .unit {
-  font-size: 13px;
 }
 
 .plan-time {
@@ -666,11 +714,16 @@ padding: 12px 10px 40px;
   border-bottom: 1px solid #dcdcdc;
 }
 
+/* 箇条書きの塊は中央配置しつつ、文字は左揃え */
 .plan-list {
   list-style: none;
+  display: inline-block;
+  width: auto;
   text-align: left;
   font-size: 13.5px;
   line-height: 1.8;
+  margin: 0 auto;
+  padding: 0;
 }
 
 .plan-list li {
@@ -687,11 +740,18 @@ padding: 12px 10px 40px;
   font-weight: 700;
 }
 
-.plan-list .plus {
-  font-size: 18px;
+/* プランCの「＋」行 */
+.plan-list li.plus {
+  padding-left: 0;
+  text-align: center;
+  font-size: 20px;
   font-weight: 700;
-  display: inline-block;
-  margin-bottom: 6px;
+  line-height: 1.2;
+  margin: 4px 0 8px;
+}
+
+.plan-list li.plus::before {
+  content: none;
 }
 
 .plan-bottom-cta {
@@ -721,8 +781,8 @@ padding: 12px 10px 40px;
 }
 
 .voice-item {
-  margin-bottom: 15px;
-  padding-bottom: 15px;
+  padding-bottom: 20px;
+  margin-bottom: 30px;
   border-bottom: 1px solid #eeeeee;
 }
 
@@ -965,3 +1025,182 @@ padding: 12px 10px 40px;
   color: rgba(255, 255, 255, 0.7);
 }
 
+
+/* =========================================
+   アニメーション設定（ゆったり・上品バージョン）
+========================================= */
+
+/* ① FV：レンズのピントがゆったりと滑らかに合う動き */
+@keyframes fvBlurOut {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes fvZoomOut {
+  0% {
+    transform: scale(1.05) translateZ(0);
+  }
+  100% {
+    transform: scale(1) translateZ(0);
+  }
+}
+
+.fv {
+  overflow: hidden;
+}
+
+.fv-bg {
+  animation: fvBlurOut 2.2s ease-out forwards;
+  backface-visibility: hidden;
+}
+
+.fv-bg img {
+  animation: fvZoomOut 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  backface-visibility: hidden;
+}
+
+/* FVのキャッチコピー */
+@keyframes fvTextFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fv-content {
+  opacity: 0;
+  animation: fvTextFadeUp 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
+}
+
+/* ② USP3つ（.badge-item）：ゆったり浮かび上がる */
+.badge-grid .badge-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 1.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.badge-grid .badge-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 左から一呼吸ずつおいて順番に出現 */
+.badge-grid .badge-item:nth-child(1) {
+  transition-delay: 0s;
+}
+.badge-grid .badge-item:nth-child(2) {
+  transition-delay: 0.32s;
+}
+.badge-grid .badge-item:nth-child(3) {
+  transition-delay: 0.64s;
+}
+
+/* ③ お悩みA・お悩みB：ゆったりスライド＆フェードイン */
+.problem-section {
+  overflow-x: hidden;
+}
+
+/* お悩みAの画像：左からゆったり */
+.problem-row .problem-img {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* お悩みB（.reverse）の画像：右からゆったり */
+.problem-row.reverse .problem-img {
+  transform: translateX(20px);
+}
+
+/* 文字（吹き出し）：画像が落ち着いてから下からゆったり */
+.problem-row .problem-bubble {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s,
+              transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+
+.problem-row.is-visible .problem-img,
+.problem-row.reverse.is-visible .problem-img {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.problem-row.is-visible .problem-bubble {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   ④ マーカーアニメーション（「理科の学習効率化」）
+========================================= */
+.js-marker {
+  background-image: linear-gradient(transparent 55%, rgba(209, 173, 69, 0.38) 65%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: left bottom;
+  padding: 0 2px 2px;
+  transition: background-size 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 画面中央に来たら左から右へマーカーを引く */
+.js-marker.is-visible {
+  background-size: 100% 100%;
+}
+
+/* =========================================
+   ⑤ 選ばれる理由（.reason-card）：画面に入った順に下から出現
+========================================= */
+.reason-list .reason-card {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reason-list .reason-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =========================================
+   ⑥ VOICE（お客様の声）：1人分セットで左から・右からスライドイン
+========================================= */
+
+/* 横スライド時に画面端から横スクロールバーが出るのを防止 */
+.voice-section {
+  overflow-x: hidden;
+}
+
+/* 1人目（標準）：画像もテキストもセットで左からゆったり */
+.voice-section .voice-item {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 2人目（.reverse）：画像もテキストもセットで右からゆったり */
+.voice-section .voice-item.reverse {
+  transform: translateX(24px);
+}
+
+/* 画面に入ったら（.is-visible 付与時）元の位置へ戻る */
+.voice-section .voice-item.is-visible,
+.voice-section .voice-item.reverse.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}

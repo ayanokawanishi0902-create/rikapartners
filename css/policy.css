@@ -10,7 +10,6 @@
   font-family: var(--font-gothic);
   line-height: 1.75;
   background-color: #ffffff;
-  padding-top: 60px; /* 固定ヘッダーの高さ分下げて「はじめての方へ」を出す */
 }
 
 /* =========================================
@@ -68,10 +67,10 @@
 .policy-hero-visual::after {
   content: "";
   position: absolute;
-  top: 0;
+  top: -2px;
   left: 0;
   width: 100%;
-  height: 48%;
+  height: 52%;
 	/* 写真の上半分にかけて白くフェード */
   background: linear-gradient(
     to bottom,
@@ -108,7 +107,7 @@
    ② 課題提起〜解決策セクション
 ========================================= */
 .policy-problem {
-  padding: 44px 0 48px;
+  padding: 45px 0 50px;
   background-color: #ffffff;
   text-align: center;
 }
@@ -171,13 +170,14 @@
 }
 
 .problem-photos {
-  margin: 0 -16px 20px; /* 左右に -16px 広げて親の padding: 16px を打ち消す */
+  margin: 0 -16px 20px;
 }
 
 .problem-photos img {
   display: block;
   width: 100%;
   height: auto;
+  opacity: 0.9;
 }
 
 .problem-bridge {
@@ -208,7 +208,7 @@
 ========================================= */
 .policy-methods {
   background-color: var(--bg-light-green);
-  padding: 44px 0 48px;
+  padding: 45px 0 50px;
 }
 
 .method-item {
@@ -268,8 +268,8 @@
    ④ 授業イメージ（4ステップ＋CTA）
 ========================================= */
 .policy-flow {
-  background-color: --bg-light;
-  padding: 48px 0 52px;
+  background-color: var(--bg-light);
+  padding: 45px 0 50px;
 }
 
 .flow-list {
@@ -407,7 +407,7 @@
 ========================================= */
 .policy-message {
   background-color: #ffffff;
-  padding: 12px 0 60px;
+  padding: 45px 0 50px;
 }
 
 .message-frame {
@@ -416,11 +416,6 @@
   border: 6px solid #e6e8e7; /* カンプ通りの淡いグレーの太い1本線 */
   padding: 36px 24px 40px;
   background-color: #ffffff;
-}
-
-.message-frame-inner {
-  border: 5px solid #e6e8e7; /* カンプ通りの淡いグレーの太い1本線 */
-  padding: 36px 24px 40px;
 }
 
 /* 代表写真＋右下のフレブル先生バッジ */
@@ -542,10 +537,6 @@
 
   .message-frame {
     max-width: 680px;
-  }
-
-  .message-frame-inner {
-    padding: 48px 48px 52px;
   }
 
   .message-catch {

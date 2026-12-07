@@ -1,0 +1,484 @@
+@charset "UTF-8";
+
+:root {
+  --font-serif: "Noto Serif JP", serif;
+  --font-gothic: "Noto Sans JP", sans-serif;
+}
+
+.course-page {
+  color: var(--main-green);
+  font-family: var(--font-gothic);
+  line-height: 1.75;
+  background-color: #ffffff;
+}
+
+/* =========================================
+   パンくずリスト
+========================================= */
+.course-page .breadcrumb {
+  background-color: var(--bg-light-green);
+}
+
+/* =========================================
+   ① ページタイトル＆プラン一覧セクション
+========================================= */
+.course-plans {
+  background-color: var(--bg-light-green);
+  padding: 28px 0 48px;
+}
+
+.course-head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.course-page-title {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+/* コースブロック（料金カード＋授業の流れのまとまり） */
+.plan-block {
+  max-width: 480px;
+  margin: 0 auto 45px;
+}
+
+.plan-block:last-child {
+  margin-bottom: 0;
+}
+/* =========================================
+   TOPページの .plan-card を course.html 用に微調整
+========================================= */
+.course-page .plan-card {
+  height: auto; /* スライダー用の高さ固定を解除 */
+  margin: 0 auto;
+}
+
+/* カード内「体験授業の申込み」ボタン */
+.btn-plan-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 220px;
+  height: 36px;
+  margin: 22px auto 0;
+  background-color: var(--accent-gold);
+  color: #ffffff;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.btn-plan-cta:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   授業の流れ（アコーディオン＆タイムライン）
+========================================= */
+.flow-accordion {
+  margin-top: 14px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(13, 74, 58, 0.07);
+  overflow: hidden;
+}
+
+.flow-accordion-head {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 44px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-gothic);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--main-green);
+  letter-spacing: 0.08em;
+}
+
+/* 右端の ＋ / － アイコン */
+.flow-accordion-icon {
+  position: absolute;
+  right: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.flow-accordion-icon::before,
+.flow-accordion-icon::after {
+  content: "";
+  position: absolute;
+  background-color: #8a9994;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* 横棒 */
+.flow-accordion-icon::before {
+  top: 8px;
+  left: 0;
+  width: 18px;
+  height: 1.5px;
+}
+
+/* 縦棒（開いている時は非表示） */
+.flow-accordion-icon::after {
+  top: 0;
+  left: 8px;
+  width: 1.5px;
+  height: 18px;
+}
+
+.flow-accordion.is-open .flow-accordion-icon::after {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+
+.flow-accordion-body {
+  display: none;
+  padding: 6px 20px 24px;
+}
+
+.flow-accordion.is-open .flow-accordion-body {
+  display: block;
+}
+
+/* 縦タイムライン */
+.timeline-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 22px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* 丸バッジ同士をつなぐ縦線 */
+.timeline-item:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 19px; /* バッジ幅40pxの中央 */
+  top: 40px;
+  bottom: 0;
+  width: 1.5px;
+  background-color: #d6dfdc;
+}
+
+/* 授業外（ゴールド）の縦線はゴールド系に */
+.timeline-item--extra::before {
+  background-color: var(--accent-gold);
+}
+
+/* STEP 丸バッジ */
+.timeline-badge {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--main-green);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.05;
+  position: relative;
+  z-index: 1;
+}
+
+.timeline-badge span {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.timeline-badge strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.timeline-badge--gold {
+  background-color: var(--accent-gold);
+}
+
+.timeline-badge--gold span {
+  font-size: 9px;
+}
+
+.timeline-content {
+  flex: 1;
+  padding-top: 2px;
+}
+
+.timeline-title {
+  font-family: var(--font-gothic);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.timeline-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.timeline-tag-row .timeline-tag {
+  margin-bottom: 0;
+}
+
+.timeline-tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background-color: #d3deda;
+  color: var(--main-green);
+  margin-bottom: 8px;
+}
+
+.timeline-tag--dark {
+  background-color: var(--main-green);
+  color: #ffffff;
+}
+
+.timeline-tag--gold {
+  background-color: #f4e6c3;
+  color: #9e751b;
+}
+
+.timeline-desc {
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* STEP3内の4サイクル小枠 */
+.cycle-sublist {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cycle-subitem {
+  border-top: 1px solid #e3e8e6;
+  padding-top: 8px;
+}
+
+.cycle-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border: 1px solid #8a9994;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  background-color: #ffffff;
+}
+
+.cycle-subitem p {
+  font-size: 11.5px;
+  line-height: 1.65;
+}
+
+/* タイムライン下部の破線メッセージ枠 */
+.flow-trial-box {
+  margin-top: 22px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--accent-gold);
+  border-radius: 6px;
+  background-color: #fffdf7;
+  text-align: center;
+}
+
+.flow-trial-box p {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--main-green);
+}
+
+/* =========================================
+   ② 充実の授業外サポート！
+========================================= */
+.course-support {
+  background-color: var(--bg-light);
+  padding: 44px 0 56px;
+}
+
+.support-heading {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+
+.support-sub-box {
+  max-width: 480px;
+  margin: 0 auto 32px;
+  border: 5px solid #e6e8e7;
+  padding: 10px 16px;
+  text-align: center;
+}
+
+.support-sub-box p {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.support-list {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.support-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 26px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid #e3e8e6;
+}
+
+.support-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.support-photo {
+  flex: 0 0 112px;
+}
+
+.support-photo img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.support-body {
+  flex: 1;
+}
+
+/* 左側に濃緑の縦ラインが付いた見出しグループ */
+.support-title-group {
+  border-left: 3.5px solid var(--main-green);
+  padding-left: 10px;
+  margin-bottom: 10px;
+}
+
+.support-kicker {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: 2px;
+}
+
+.support-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.support-desc {
+  font-size: 12.5px;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* 下部ピル型CTAボタン */
+.course-bottom-cta {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.btn-course-contact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 290px;
+  height: 44px;
+  background-color: var(--accent-gold);
+  color: #ffffff;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.btn-course-contact:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   PC表示時のレスポンシブ調整（768px以上）
+========================================= */
+@media (min-width: 768px) {
+  .course-page-title {
+    font-size: 28px;
+  }
+
+  .plan-block {
+    max-width: 600px;
+  }
+
+  .flow-accordion-body {
+    padding: 10px 32px 30px;
+  }
+
+  .support-sub-box,
+  .support-list {
+    max-width: 660px;
+  }
+
+  .support-photo {
+    flex: 0 0 160px;
+  }
+
+  .support-photo img {
+    height: 180px;
+  }
+
+  .support-title {
+    font-size: 18px;
+  }
+
+  .support-desc {
+    font-size: 14px;
+  }
+}
